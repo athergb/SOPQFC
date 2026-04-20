@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelpartner.pk - SOP Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-light: #132B52;
+    --navy-mid: #1A3A6B;
+    --orange: #F57C00;
+    --orange-light: #FF9800;
+    --orange-dark: #E65100;
+    --gold: #FFB300;
+    --white: #FFFFFF;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --teal: #00897B;
+    --teal-light: #26A69A;
+    --red: #E53935;
+    --green: #43A047;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    overflow: hidden;
+    color: var(--white);
+    user-select: none;
+  }
+
+  .presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateX(80px);
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+
+  .slide-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bg-dark {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #0D2445 100%);
+  }
+
+  .bg-dark-accent {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 40%, var(--navy-light) 100%);
+  }
+
+  .bg-light {
+    background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+    color: var(--navy);
+  }
+
+  .float-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: floatShape 8s ease-in-out infinite;
+  }
+
+  @keyframes floatShape {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.1); }
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    z-index: 10;
+    flex-shrink: 0;
+  }
+
+  .top-bar-dark { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .top-bar-light { border-bottom: 1px solid var(--gray-200); }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .logo-text span { color: var(--orange); }
+
+  .slide-counter {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .title-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .title-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 124, 0, 0.12);
+    border: 1px solid rgba(245, 124, 0, 0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange-light);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .title-main {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .title-main .highlight {
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .title-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 400;
+    color: var(--gray-400);
+    margin-bottom: 40px;
+    line-height: 1.4;
+  }
+
+  .title-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .title-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  .title-meta-item i { color: var(--orange); font-size: 14px; }
+
+  /* QFC Logo on title slide */
+  .qfc-logo-wrap {
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qfc-logo-wrap img {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+  }
+
+  .qfc-logo-fallback {
+    display: none;
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-radius: 16px;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--white);
+    box-shadow: 0 8px 32px rgba(245,124,0,0.3);
+  }
+
+  .section-header {
+    padding: 40px 60px 0;
+    flex-shrink: 0;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .section-tag-light { color: var(--orange-dark); }
+
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(24px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--gray-400);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .section-desc-light { color: var(--gray-500); }
+
+  .slide-body {
+    flex: 1;
+    padding: 30px 60px 40px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(245, 124, 0, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-light {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .card-light:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-color: var(--orange);
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon-orange { background: rgba(245, 124, 0, 0.15); color: var(--orange); }
+  .card-icon-teal { background: rgba(0, 137, 123, 0.15); color: var(--teal-light); }
+  .card-icon-red { background: rgba(229, 57, 53, 0.15); color: var(--red); }
+  .card-icon-green { background: rgba(67, 160, 71, 0.15); color: var(--green); }
+  .card-icon-navy { background: rgba(11, 29, 58, 0.08); color: var(--navy); }
+  .card-icon-navy-orange { background: rgba(245, 124, 0, 0.1); color: var(--orange-dark); }
+
+  .card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card-text { font-size: 13px; line-height: 1.7; color: var(--gray-400); }
+  .card-text-light { color: var(--gray-500); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; width: 100%; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; width: 100%; }
+  .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; width: 100%; }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .flow-step .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .flow-arrow { color: var(--orange); font-size: 18px; flex-shrink: 0; }
+
+  .sop-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12.5px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sop-table thead th {
+    background: rgba(245, 124, 0, 0.15);
+    color: var(--orange-light);
+    font-weight: 700;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sop-table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--gray-300);
+  }
+
+  .sop-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+  .sop-table tbody tr:last-child td { border-bottom: none; }
+
+  .sop-table-light { border: 1px solid var(--gray-200); }
+  .sop-table-light thead th { background: var(--navy); color: var(--white); border-bottom: 1px solid var(--navy); }
+  .sop-table-light tbody td { border-bottom: 1px solid var(--gray-100); color: var(--gray-600); background: var(--white); }
+  .sop-table-light tbody tr:hover { background: var(--gray-50); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge-green { background: rgba(67, 160, 71, 0.15); color: var(--green); }
+  .badge-red { background: rgba(229, 57, 53, 0.15); color: var(--red); }
+  .badge-orange { background: rgba(245, 124, 0, 0.15); color: var(--orange); }
+  .badge-teal { background: rgba(0, 137, 123, 0.15); color: var(--teal-light); }
+
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--gray-300);
+  }
+  .check-list li i { color: var(--orange); margin-top: 3px; flex-shrink: 0; font-size: 12px; }
+  .check-list-light li { color: var(--gray-600); }
+
+  .stat-box { text-align: center; padding: 24px 16px; }
+
+  .stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--orange), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-label-light { color: var(--gray-500); }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    border-radius: 2px;
+    margin: 12px 0 20px;
+  }
+
+  .divider-center { margin: 12px auto 20px; }
+
+  .warn-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(229, 57, 53, 0.08);
+    border: 1px solid rgba(229, 57, 53, 0.2);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 16px;
+  }
+
+  .warn-box i { color: var(--red); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+  .warn-box p { font-size: 13px; line-height: 1.6; color: var(--gray-300); }
+
+  .warn-box-light { background: #FFF5F5; border-color: #FED7D7; }
+  .warn-box-light p { color: var(--gray-600); }
+
+  .info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(0, 137, 123, 0.08);
+    border: 1px solid rgba(0, 137, 123, 0.2);
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+
+  .info-box i { color: var(--teal-light); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+  .info-box p { font-size: 13px; line-height: 1.6; color: var(--gray-300); }
+
+  .nav-controls {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(11, 29, 58, 0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .nav-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: translateY(-1px);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+  .nav-dots { display: flex; gap: 6px; align-items: center; }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot.active { background: var(--orange); width: 24px; border-radius: 4px; }
+  .nav-dot:hover:not(.active) { background: rgba(255,255,255,0.35); }
+
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    z-index: 200;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 12px rgba(245, 124, 0, 0.4);
+  }
+
+  .slide.active .anim-up { animation: animUp 0.5s ease forwards; }
+  .slide.active .anim-up-d1 { animation-delay: 0.1s; opacity: 0; }
+  .slide.active .anim-up-d2 { animation-delay: 0.2s; opacity: 0; }
+  .slide.active .anim-up-d3 { animation-delay: 0.3s; opacity: 0; }
+  .slide.active .anim-up-d4 { animation-delay: 0.4s; opacity: 0; }
+  .slide.active .anim-up-d5 { animation-delay: 0.5s; opacity: 0; }
+
+  @keyframes animUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .plane-deco {
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.03;
+    color: var(--white);
+    z-index: 1;
+  }
+
+  .plane-deco-1 { top: 10%; right: -20px; transform: rotate(-15deg); }
+  .plane-deco-2 { bottom: 15%; left: -30px; transform: rotate(10deg); }
+
+  .kv-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+
+  .kv-row:last-child { border-bottom: none; }
+
+  .kv-key {
+    color: var(--gray-400);
+    font-weight: 600;
+    min-width: 120px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .kv-val { color: var(--white); font-weight: 600; }
+
+  .big-quote {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--gray-300);
+    max-width: 700px;
+    position: relative;
+    padding-left: 24px;
+    border-left: 3px solid var(--orange);
+  }
+
+  .slide::-webkit-scrollbar { width: 4px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+  .slide::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  .key-hint {
+    position: fixed;
+    bottom: 70px;
+    right: 32px;
+    z-index: 90;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    opacity: 0.3;
+    font-size: 11px;
+    transition: opacity 0.3s;
+  }
+
+  .key-hint:hover { opacity: 0.7; }
+
+  .key-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    position: relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    top: -3px; left: -3px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+
+  /* Credits footer on last slide */
+  .credits-footer {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .credit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .credit-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--orange);
+  }
+
+  .credit-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  @media (max-width: 900px) {
+    .section-header, .slide-body { padding-left: 24px; padding-right: 24px; }
+    .top-bar { padding: 12px 24px; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-2-1 { grid-template-columns: 1fr; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .title-meta { flex-direction: column; gap: 12px; }
+    .credits-footer { gap: 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .nav-controls { padding: 10px 16px; }
+    .nav-btn span { display: none; }
+    .qfc-logo-wrap img { height: 52px; }
+    .qfc-logo-fallback { width: 52px; height: 52px; font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float-shape { animation: none; }
+    .pulse-dot::after { animation: none; }
+    .slide.active .anim-up { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation" id="presentation">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide bg-dark active" data-slide="0">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:500px;height:500px;background:var(--orange);top:-100px;right:-100px;"></div>
+      <div class="float-shape" style="width:400px;height:400px;background:var(--teal);bottom:-80px;left:-80px;animation-delay:3s;"></div>
+      <i class="fa-solid fa-plane plane-deco plane-deco-1"></i>
+      <i class="fa-solid fa-globe plane-deco plane-deco-2"></i>
+    </div>
+    <div class="slide-content title-slide">
+      <div class="top-bar top-bar-dark" style="width:100%;">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">QFC Group Pvt Ltd</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <!-- QFC Logo -->
+        <div class="qfc-logo-wrap anim-up">
+          <img src="QFClogo.png" alt="QFC Group Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="qfc-logo-fallback">QFC</div>
+        </div>
+        <div class="title-badge anim-up anim-up-d1"><i class="fa-solid fa-shield-halved"></i> Standard Operating Procedure</div>
+        <h1 class="title-main anim-up anim-up-d2">B2B Ticket Issuance<br><span class="highlight">Compliance</span></h1>
+        <p class="title-sub anim-up anim-up-d3">CRM, Operational Control</p>
+        <div class="divider divider-center anim-up anim-up-d4"></div>
+        <div class="title-meta anim-up anim-up-d4">
+          <div class="title-meta-item"><i class="fa-solid fa-building"></i> QFC Group Pvt Ltd</div>
+          <div class="title-meta-item"><i class="fa-solid fa-globe"></i> www.travelpartner.pk</div>
+          <div class="title-meta-item"><i class="fa-solid fa-calendar"></i> 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: PURPOSE & SCOPE -->
+  <div class="slide bg-dark-accent" data-slide="1">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:350px;height:350px;background:var(--orange);bottom:10%;right:5%;animation-delay:2s;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">01 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-bullseye"></i> Section 1-2</div>
+        <h2 class="section-title anim-up anim-up-d1">Purpose & Scope</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-crosshairs"></i></div>
+            <h3 class="card-title">Purpose</h3>
+            <p class="card-text">Defines the standardized process for ticket issuance, financial compliance, agent communication, reservation handling, refund processing, and centralized operational control for all B2B agents of QFC Group.</p>
+            <div class="warn-box" style="margin-top:20px;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <p>This SOP is the single source for all B2B operations. No deviations allowed without written management approval.</p>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d3">
+            <div class="card-icon card-icon-teal"><i class="fa-solid fa-sitemap"></i></div>
+            <h3 class="card-title">Scope</h3>
+            <p class="card-text" style="margin-bottom:16px;">Applicable to all stakeholders across the QFC ecosystem:</p>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-check"></i> All registered B2B agents</li>
+              <li><i class="fa-solid fa-check"></i> Ticketing & Operations Team</li>
+              <li><i class="fa-solid fa-check"></i> Finance & Accounts Department</li>
+              <li><i class="fa-solid fa-check"></i> Sales & Relationship Team</li>
+              <li><i class="fa-solid fa-check"></i> All QFC Branch Offices</li>
+              <li><i class="fa-solid fa-check"></i> Centralized Processing Unit (CPU)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: TICKET ISSUANCE CHANNELS -->
+  <div class="slide bg-dark" data-slide="2">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:300px;height:300px;background:var(--teal);top:20%;left:-50px;animation-delay:1s;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">02 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-ticket"></i> Section 3</div>
+        <h2 class="section-title anim-up anim-up-d1">Ticket Issuance Channels</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body" style="flex-direction:column;gap:24px;">
+        <div class="card anim-up anim-up-d2" style="width:100%;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <h3 class="card-title" style="margin-bottom:2px;">3.1 Online Channel — Travelpartner.pk</h3>
+              <span class="badge badge-green"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Primary</span>
+            </div>
+          </div>
+          <div class="flow-row" style="margin-bottom:16px;">
+            <div class="flow-step"><span class="step-num">1</span> Agent Search & Book</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">2</span> Send Ticket Offline</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">3</span> Ticketing Queue</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">4</span> Issuance & Auto Post</div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Agents with direct issuance access can self-issue and self-post tickets directly from the portal without routing through the ticketing queue.</p>
+          </div>
+        </div>
+        <div class="card anim-up anim-up-d3" style="width:100%;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+            <div class="card-icon card-icon-teal"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <h3 class="card-title" style="margin-bottom:2px;">3.2 Offline Channel — Temporary / Manual</h3>
+              <span class="badge badge-orange"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Temporary</span>
+            </div>
+          </div>
+          <div class="flow-row" style="margin-bottom:16px;">
+            <div class="flow-step"><span class="step-num">1</span> WhatsApp Request</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">2</span> Check Credit Limit</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">3</span> Share Pricing</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">4</span> Due Diligence</div>
+            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+            <div class="flow-step"><span class="step-num">5</span> POS Post / Email Post</div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>First priority: Post ticket via POS option. Otherwise, send email to posting team for manual posting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PRE-ISSUANCE COMPLIANCE -->
+  <div class="slide bg-dark-accent" data-slide="3">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:400px;height:400px;background:var(--orange);top:-50px;left:30%;animation-delay:4s;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">03 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-shield-halved"></i> Section 4</div>
+        <h2 class="section-title anim-up anim-up-d1">Pre-Issuance Compliance Checks</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-1" style="align-items:start;">
+          <div>
+            <div class="card anim-up anim-up-d2" style="margin-bottom:20px;">
+              <h3 class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-clipboard-check" style="color:var(--orange);margin-right:8px;"></i> Mandatory Checks (System + Manual)</h3>
+              <div class="flow-row" style="margin-bottom:20px;">
+                <div class="flow-step" style="border-color:rgba(67,160,71,0.3);"><span class="step-num" style="background:var(--green);">&#10003;</span> Credit Limit Available</div>
+                <i class="fa-solid fa-plus flow-arrow" style="font-size:14px;"></i>
+                <div class="flow-step" style="border-color:rgba(67,160,71,0.3);"><span class="step-num" style="background:var(--green);">&#10003;</span> Sales Reports Cleared</div>
+                <i class="fa-solid fa-equals flow-arrow" style="font-size:14px;"></i>
+                <div class="flow-step" style="border-color:rgba(245,124,0,0.3);background:rgba(245,124,0,0.1);"><span class="step-num" style="background:var(--orange);">&#8594;</span> Issuance Allowed</div>
+              </div>
+              <div class="warn-box">
+                <i class="fa-solid fa-ban"></i>
+                <p>If either condition fails, issuance is <strong style="color:var(--red);">BLOCKED</strong>. No exceptions without Sales Team written approval.</p>
+              </div>
+            </div>
+            <div class="card anim-up anim-up-d3">
+              <h3 class="card-title" style="margin-bottom:14px;"><i class="fa-solid fa-user-tie" style="color:var(--teal-light);margin-right:8px;"></i> Sales Override Process</h3>
+              <p class="card-text">Upon approval of Sales Team, manual issuance can be processed. Agent sends PNR to Sales Team, who forwards to Ticketing Team for issuance.</p>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d4" style="background:rgba(245,124,0,0.06);border-color:rgba(245,124,0,0.15);">
+            <h3 class="card-title" style="margin-bottom:16px;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--orange-light);">Sample Request Format</h3>
+            <div class="kv-row"><span class="kv-key">Agency</span><span class="kv-val">ABC Travels</span></div>
+            <div class="kv-row"><span class="kv-key">PNR</span><span class="kv-val" style="font-family:monospace;font-size:15px;letter-spacing:2px;">ABCDEF</span></div>
+            <div class="kv-row"><span class="kv-key">Price</span><span class="kv-val" style="color:var(--orange-light);font-size:16px;">PKR 150,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: OFFLINE HANDLING & ACCOUNT CONTROL -->
+  <div class="slide bg-dark" data-slide="4">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:350px;height:350px;background:var(--red);bottom:5%;right:10%;animation-delay:2s;opacity:0.08;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">04 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-lock"></i> Sections 5-6</div>
+        <h2 class="section-title anim-up anim-up-d1">Offline Handling & Account Control</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-paper-plane"></i></div>
+            <h3 class="card-title">5. Offline Ticket Handling</h3>
+            <p class="card-text" style="margin-bottom:14px;">For offline issuance, agents can send PNR through the "Ticket Issued Offline" option on the portal.</p>
+            <div class="warn-box">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <p>If credit limit is unavailable OR sales report is not cleared, the agent <strong style="color:var(--red);">unable to send the transaction</strong>. The system will block and show a response on the agent portal.</p>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d3">
+            <div class="card-icon card-icon-red"><i class="fa-solid fa-user-lock"></i></div>
+            <h3 class="card-title">6. Account Control — IDLE Trigger</h3>
+            <p class="card-text" style="margin-bottom:16px;">IDLE status is triggered by outstanding payments or payment default.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(229,57,53,0.1);border-radius:8px;border-left:3px solid var(--red);">
+                <i class="fa-solid fa-xmark" style="color:var(--red);"></i>
+                <span style="font-size:13px;font-weight:600;">Issuance restriction activated</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(229,57,53,0.1);border-radius:8px;border-left:3px solid var(--red);">
+                <i class="fa-solid fa-eye" style="color:var(--red);"></i>
+                <span style="font-size:13px;font-weight:600;">Management review initiated</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: COMMUNICATION & RESERVATION -->
+  <div class="slide bg-dark-accent" data-slide="5">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:300px;height:300px;background:var(--teal);top:30%;right:-50px;animation-delay:1s;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">05 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-comments"></i> Sections 7-8</div>
+        <h2 class="section-title anim-up anim-up-d1">Communication & Reservation Policy</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <div class="card-icon card-icon-teal"><i class="fa-solid fa-envelope"></i></div>
+            <h3 class="card-title">7. Communication Policy</h3>
+            <p class="card-text" style="margin-bottom:14px;"><strong style="color:var(--white);">QFC Scope:</strong> Sale after service — reissue and refund only.</p>
+            <div class="warn-box" style="background:rgba(245,124,0,0.08);border-color:rgba(245,124,0,0.2);">
+              <i class="fa-solid fa-exclamation-circle" style="color:var(--orange);"></i>
+              <p>It is the <strong style="color:var(--orange-light);">agent's responsibility</strong> to enter passenger or agency email and number in the booking. QFC is <strong>NOT responsible</strong> for any airline-side intimations or schedule change notifications.</p>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d3">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3 class="card-title">8. Reservation Policy</h3>
+            <p class="card-text" style="margin-bottom:14px;">All QFC agents have access of <strong style="color:var(--orange-light);">www.travelpartner.pk</strong> for bookings.</p>
+            <div class="info-box" style="margin-bottom:12px;">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>Booking requests are only entertained when travelpartner.pk is unavailable or produces a valid error.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(67,160,71,0.08);border-radius:8px;border:1px solid rgba(67,160,71,0.15);">
+              <i class="fa-solid fa-check-circle" style="color:var(--green);"></i>
+              <span style="font-size:13px;font-weight:500;">Portal-first approach — manual only on system failure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: REFUND POLICY -->
+  <div class="slide bg-light" data-slide="6">
+    <div class="slide-content">
+      <div class="top-bar top-bar-light">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text" style="color:var(--navy);"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter" style="color:var(--gray-400);">06 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag section-tag-light anim-up"><i class="fa-solid fa-rotate-left"></i> Section 9</div>
+        <h2 class="section-title anim-up anim-up-d1" style="color:var(--navy);">Refund Policy</h2>
+        <div class="divider anim-up anim-up-d2" style="background:linear-gradient(90deg,var(--orange-dark),transparent);"></div>
+      </div>
+      <div class="slide-body" style="align-items:center;justify-content:center;">
+        <div style="max-width:800px;width:100%;">
+          <div class="card card-light anim-up anim-up-d2" style="padding:36px;margin-bottom:24px;">
+            <h3 class="card-title" style="color:var(--navy);font-size:20px;margin-bottom:18px;">
+              <i class="fa-solid fa-money-bill-transfer" style="color:var(--orange-dark);margin-right:10px;"></i>All Refund Types Covered
+            </h3>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+              <span class="badge badge-orange" style="font-size:13px;padding:6px 14px;">RA Refund</span>
+              <span class="badge badge-orange" style="font-size:13px;padding:6px 14px;">RN Refund</span>
+              <span class="badge badge-orange" style="font-size:13px;padding:6px 14px;">NDC Refund</span>
+              <span class="badge badge-orange" style="font-size:13px;padding:6px 14px;">Web Refund</span>
+            </div>
+            <p class="card-text card-text-light" style="font-size:15px;line-height:1.8;">All refunds can only be furnished once the airline releases funds in our IDs or BSP.</p>
+          </div>
+          <div class="warn-box warn-box-light anim-up anim-up-d3" style="padding:24px;">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size:22px;"></i>
+            <p style="font-size:15px;color:var(--gray-700);font-weight:500;">Such refunds will <strong style="color:var(--red);">NOT</strong> be considered in the settlement of fortnightly payments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: CRM & CPU -->
+  <div class="slide bg-dark" data-slide="7">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:450px;height:450px;background:var(--orange);top:-100px;right:-80px;animation-delay:3s;"></div>
+      <div class="float-shape" style="width:300px;height:300px;background:var(--teal);bottom:-60px;left:10%;animation-delay:5s;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">07 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-microchip"></i> Sections 10-11</div>
+        <h2 class="section-title anim-up anim-up-d1">CRM Strategy & Centralized Processing</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <div class="card-icon card-icon-teal"><i class="fa-solid fa-headset"></i></div>
+            <h3 class="card-title">10. CRM Implementation</h3>
+            <p class="card-text" style="margin-bottom:16px;">Centralized system designed to eliminate WhatsApp dependency and bring full operational visibility.</p>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-check"></i> Log all requests centrally</li>
+              <li><i class="fa-solid fa-check"></i> Track KPIs per agent and team</li>
+              <li><i class="fa-solid fa-check"></i> Enforce audit trail compliance</li>
+            </ul>
+            <div style="margin-top:16px;padding:14px 18px;background:rgba(229,57,53,0.1);border-radius:10px;border:1px solid rgba(229,57,53,0.25);text-align:center;">
+              <span style="font-size:15px;font-weight:800;color:var(--red);letter-spacing:1px;">No CRM Entry &#8594; No Action</span>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d3">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-server"></i></div>
+            <h3 class="card-title">11. CPU — Centralized Processing Unit</h3>
+            <p class="card-text" style="margin-bottom:16px;">CPU is the <strong style="color:var(--white);">sole authorized unit</strong> for all kinds of issuance.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(67,160,71,0.08);border-radius:8px;border-left:3px solid var(--green);">
+                <i class="fa-solid fa-check" style="color:var(--green);"></i>
+                <span style="font-size:13px;font-weight:600;">CPU authorized for all issuance</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(229,57,53,0.08);border-radius:8px;border-left:3px solid var(--red);">
+                <i class="fa-solid fa-xmark" style="color:var(--red);"></i>
+                <span style="font-size:13px;font-weight:600;">All other access REVOKED</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(229,57,53,0.08);border-radius:8px;border-left:3px solid var(--red);">
+                <i class="fa-solid fa-xmark" style="color:var(--red);"></i>
+                <span style="font-size:13px;font-weight:600;">Branches & HO access removed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: BACK OFFICE & RECONCILIATION -->
+  <div class="slide bg-dark-accent" data-slide="8">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:350px;height:350px;background:var(--gold);bottom:10%;left:5%;animation-delay:2s;opacity:0.08;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">08 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-file-invoice"></i> Sections 12-13</div>
+        <h2 class="section-title anim-up anim-up-d1">Back Office & Reconciliation</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <div class="card-icon card-icon-orange"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+            <h3 class="card-title">12. Invoice Management</h3>
+            <p class="card-text" style="margin-bottom:14px;">Back office team implements <strong style="color:var(--white);">transactional audit</strong> to avoid posting mistakes.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+                <i class="fa-solid fa-arrow-right" style="color:var(--orange);font-size:10px;"></i><span>Ensures accuracy in client invoicing</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+                <i class="fa-solid fa-arrow-right" style="color:var(--orange);font-size:10px;"></i><span>Timely recovery from clients</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+                <i class="fa-solid fa-arrow-right" style="color:var(--orange);font-size:10px;"></i><span>Reduces errors and adjustment ratio</span>
+              </div>
+            </div>
+          </div>
+          <div class="card anim-up anim-up-d3">
+            <div class="card-icon card-icon-green"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h3 class="card-title">13. Internal Audit & Reconciliation</h3>
+            <p class="card-text" style="margin-bottom:14px;">Accounts team performs <strong style="color:var(--white);">stock reconciliation on Day-1 basis</strong>.</p>
+            <div class="grid-2" style="gap:12px;">
+              <div class="stat-box" style="background:rgba(229,57,53,0.06);border-radius:10px;">
+                <div class="stat-number" style="font-size:28px;color:var(--red);-webkit-text-fill-color:var(--red);">0</div>
+                <div class="stat-label">Unreported Stock</div>
+              </div>
+              <div class="stat-box" style="background:rgba(229,57,53,0.06);border-radius:10px;">
+                <div class="stat-number" style="font-size:28px;color:var(--red);-webkit-text-fill-color:var(--red);">0</div>
+                <div class="stat-label">Unidentified Stock</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: ROLES & RESPONSIBILITIES -->
+  <div class="slide bg-light" data-slide="9">
+    <div class="slide-content">
+      <div class="top-bar top-bar-light">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text" style="color:var(--navy);"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter" style="color:var(--gray-400);">09 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag section-tag-light anim-up"><i class="fa-solid fa-users-gear"></i> Section 14</div>
+        <h2 class="section-title anim-up anim-up-d1" style="color:var(--navy);">Roles & Responsibilities</h2>
+        <div class="divider anim-up anim-up-d2" style="background:linear-gradient(90deg,var(--orange-dark),transparent);"></div>
+      </div>
+      <div class="slide-body" style="align-items:center;justify-content:center;">
+        <div class="grid-3" style="max-width:1000px;">
+          <div class="card card-light anim-up anim-up-d2" style="text-align:center;padding:32px 24px;">
+            <div class="card-icon card-icon-navy-orange" style="width:64px;height:64px;border-radius:16px;margin:0 auto 18px;font-size:26px;"><i class="fa-solid fa-ticket"></i></div>
+            <h3 class="card-title" style="color:var(--navy);font-size:19px;">CPU</h3>
+            <div class="divider divider-center" style="background:linear-gradient(90deg,var(--orange),transparent);"></div>
+            <p class="card-text card-text-light" style="font-size:14px;">Ticket issuance and all sale-after-services including reissue and refunds</p>
+          </div>
+          <div class="card card-light anim-up anim-up-d3" style="text-align:center;padding:32px 24px;">
+            <div class="card-icon card-icon-navy" style="width:64px;height:64px;border-radius:16px;margin:0 auto 18px;font-size:26px;"><i class="fa-solid fa-calculator"></i></div>
+            <h3 class="card-title" style="color:var(--navy);font-size:19px;">Accounts</h3>
+            <div class="divider divider-center" style="background:linear-gradient(90deg,var(--navy),transparent);"></div>
+            <p class="card-text card-text-light" style="font-size:14px;">Internal audit, stock reconciliation, payment processing and recovery tracking</p>
+          </div>
+          <div class="card card-light anim-up anim-up-d4" style="text-align:center;padding:32px 24px;">
+            <div class="card-icon card-icon-navy-orange" style="width:64px;height:64px;border-radius:16px;margin:0 auto 18px;font-size:26px;"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="card-title" style="color:var(--navy);font-size:19px;">Sales</h3>
+            <div class="divider divider-center" style="background:linear-gradient(90deg,var(--orange),transparent);"></div>
+            <p class="card-text card-text-light" style="font-size:14px;">Revenue growth, onboarding new agents, relationship management and recovery oversight</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: RISK CONTROL -->
+  <div class="slide bg-dark" data-slide="10">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:400px;height:400px;background:var(--red);top:10%;left:-80px;animation-delay:1s;opacity:0.06;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">10 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-shield-halved"></i> Section 15</div>
+        <h2 class="section-title anim-up anim-up-d1">Risk Control Measures</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body" style="align-items:center;justify-content:center;">
+        <div class="grid-4" style="max-width:1000px;">
+          <div class="card anim-up anim-up-d2" style="text-align:center;padding:24px 18px;">
+            <div class="card-icon card-icon-red" style="margin:0 auto 14px;"><i class="fa-solid fa-ban"></i></div>
+            <h3 class="card-title" style="font-size:14px;">No Clearance</h3>
+            <p class="card-text" style="font-size:12px;">No Issuance</p>
+          </div>
+          <div class="card anim-up anim-up-d3" style="text-align:center;padding:24px 18px;">
+            <div class="card-icon card-icon-orange" style="margin:0 auto 14px;"><i class="fa-solid fa-server"></i></div>
+            <h3 class="card-title" style="font-size:14px;">Centralized</h3>
+            <p class="card-text" style="font-size:12px;">Single Point Control</p>
+          </div>
+          <div class="card anim-up anim-up-d4" style="text-align:center;padding:24px 18px;">
+            <div class="card-icon card-icon-teal" style="margin:0 auto 14px;"><i class="fa-solid fa-chart-bar"></i></div>
+            <h3 class="card-title" style="font-size:14px;">CRM Tracking</h3>
+            <p class="card-text" style="font-size:12px;">Full Audit Trail</p>
+          </div>
+          <div class="card anim-up anim-up-d5" style="text-align:center;padding:24px 18px;">
+            <div class="card-icon card-icon-green" style="margin:0 auto 14px;"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3 class="card-title" style="font-size:14px;">Audit</h3>
+            <p class="card-text" style="font-size:12px;">Day-1 Reconciliation</p>
+          </div>
+        </div>
+        <div class="big-quote anim-up anim-up-d5" style="margin-top:30px;">Four pillars of risk control ensure zero leakage, full traceability, and complete operational governance across all B2B transactions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: COMPLIANCE - SALES TEAM -->
+  <div class="slide bg-dark-accent" data-slide="11">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:350px;height:350px;background:var(--gold);top:-50px;right:10%;animation-delay:2s;opacity:0.1;"></div>
+    </div>
+    <div class="slide-content">
+      <div class="top-bar top-bar-dark">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">11 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag anim-up"><i class="fa-solid fa-gavel"></i> Section 16 — Sales Team</div>
+        <h2 class="section-title anim-up anim-up-d1">Compliance & Recovery Benchmarks</h2>
+        <div class="divider anim-up anim-up-d2"></div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card anim-up anim-up-d2">
+            <h3 class="card-title" style="margin-bottom:16px;"><i class="fa-solid fa-user" style="color:var(--orange);margin-right:8px;"></i> Sales Person — FIT Recovery</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="padding:14px 16px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:13px;font-weight:600;">Benchmark: 90%</span>
+                  <span class="badge badge-teal">Neutral</span>
+                </div>
+                <p style="font-size:12px;color:var(--gray-400);">No incentive, no deduction</p>
+              </div>
+              <div style="padding:14px 16px;background:rgba(67,160,71,0.06);border-radius:10px;border:1px solid rgba(67,160,71,0.15);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:13px;font-weight:600;">Above 90%</span>
+                  <span class="badge badge-green"><i class="fa-solid fa-arrow-up" style="font-size:8px;"></i> +5% Bonus</span>
+                </div>
+                <p style="font-size:12px;color:var(--gray-400);">Bonus on current salary</p>
+              </div>
+              <div style="padding:14px 16px;background:rgba(229,57,53,0.06);border-radius:10px;border:1px solid rgba(229,57,53,0.15);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:13px;font-weight:600;">Below 90%</span>
+                  <span class="badge badge-red"><i class="fa-solid fa-arrow-down" style="font-size:8px;"></i> -5% Deduction</span>
+                </div>
+                <p style="font-size:12px;color:var(--gray-400);">Deducted from current salary</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card anim-up anim-up-d3" style="margin-bottom:20px;">
+              <h3 class="card-title" style="margin-bottom:16px;"><i class="fa-solid fa-user-tie" style="color:var(--orange);margin-right:8px;"></i> Area Head — Branch FIT</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="padding:14px 16px;background:rgba(67,160,71,0.06);border-radius:10px;border:1px solid rgba(67,160,71,0.15);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-size:13px;font-weight:600;">Above 90%</span>
+                    <span class="badge badge-green"><i class="fa-solid fa-arrow-up" style="font-size:8px;"></i> +5% Bonus</span>
+                  </div>
+                  <p style="font-size:12px;color:var(--gray-400);">Branch total FIT recovery</p>
+                </div>
+              <div style="padding:14px 16px;background:rgba(229,57,53,0.06);border-radius:10px;border:1px solid rgba(229,57,53,0.15);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:13px;font-weight:600;">Below 90%</span>
+                  <span class="badge badge-red"><i class="fa-solid fa-arrow-down" style="font-size:8px;"></i> -5% Deduction</span>
+                </div>
+                <p style="font-size:12px;color:var(--gray-400);">Deducted from salary</p>
+              </div>
+              </div>
+            </div>
+            <div class="card anim-up anim-up-d4">
+              <h3 class="card-title" style="margin-bottom:10px;"><i class="fa-solid fa-users" style="color:var(--orange);margin-right:8px;"></i> Group Tickets</h3>
+              <div style="padding:14px 16px;background:rgba(245,124,0,0.08);border-radius:10px;border:1px solid rgba(245,124,0,0.2);text-align:center;">
+                <span style="font-size:24px;font-weight:900;color:var(--orange-light);">100%</span>
+                <p style="font-size:12px;color:var(--gray-400);margin-top:4px;">Recovery required for bonus/deduction eligibility</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: AGENT CREDIT LIMIT MATRIX -->
+  <div class="slide bg-light" data-slide="12">
+    <div class="slide-content">
+      <div class="top-bar top-bar-light">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text" style="color:var(--navy);"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter" style="color:var(--gray-400);">12 / 14</div>
+      </div>
+      <div class="section-header">
+        <div class="section-tag section-tag-light anim-up"><i class="fa-solid fa-table"></i> Section 16 — Agent Matrix</div>
+        <h2 class="section-title anim-up anim-up-d1" style="color:var(--navy);">Agent Credit Limit Escalation</h2>
+        <div class="divider anim-up anim-up-d2" style="background:linear-gradient(90deg,var(--orange-dark),transparent);"></div>
+        <p class="section-desc section-desc-light anim-up anim-up-d2">Progressive credit limit reduction on consecutive late recoveries. 3 consecutive fortnights = limit suspended + legal action.</p>
+      </div>
+      <div class="slide-body" style="flex-direction:column;">
+        <div class="anim-up anim-up-d3" style="width:100%;overflow-x:auto;">
+          <table class="sop-table sop-table-light">
+            <thead>
+              <tr>
+                <th>Fortnight</th>
+                <th>Credit Limit</th>
+                <th>Receivable</th>
+                <th>Recovery</th>
+                <th>Action</th>
+                <th>Limit Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;">01 – 07</td>
+                <td style="font-weight:700;color:var(--navy);">PKR 1,000,000</td>
+                <td>PKR 1,000,000</td>
+                <td>PKR 850,000</td>
+                <td>Notify branch & agent</td>
+                <td><span class="badge badge-green">No Deduction</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">08 – 14</td>
+                <td style="font-weight:700;color:var(--navy);">PKR 1,000,000</td>
+                <td>PKR 1,150,000</td>
+                <td>PKR 977,500</td>
+                <td>Notify branch & agent</td>
+                <td><span class="badge badge-orange">25% Reduced</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">15 – 21</td>
+                <td style="font-weight:700;color:var(--orange-dark);">PKR 750,000</td>
+                <td>PKR 922,500</td>
+                <td>PKR 784,125</td>
+                <td>Notify branch & agent</td>
+                <td><span class="badge badge-red">25% Reduced</span></td>
+              </tr>
+              <tr style="background:#FFF5F5 !important;">
+                <td style="font-weight:700;">22 – 31</td>
+                <td style="font-weight:700;color:var(--red);">PKR 375,000</td>
+                <td>PKR 513,375</td>
+                <td>PKR 436,369</td>
+                <td style="color:var(--red);font-weight:700;">Notify + Legal Action</td>
+                <td><span class="badge badge-red"><i class="fa-solid fa-xmark" style="font-size:8px;"></i> Removed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn-box warn-box-light anim-up anim-up-d4" style="margin-top:8px;max-width:700px;">
+          <i class="fa-solid fa-gavel"></i>
+          <p style="color:var(--gray-700);font-weight:500;">Continues 3 late recoveries (3 fortnights) &#8594; limit <strong style="color:var(--red);">suspended</strong> and <strong style="color:var(--red);">legal action</strong> initiated.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: CONCLUSION -->
+  <div class="slide bg-dark" data-slide="13">
+    <div class="slide-bg">
+      <div class="float-shape" style="width:500px;height:500px;background:var(--orange);top:-100px;left:50%;transform:translateX(-50%);"></div>
+      <div class="float-shape" style="width:300px;height:300px;background:var(--teal);bottom:-50px;right:-50px;animation-delay:3s;"></div>
+      <i class="fa-solid fa-plane plane-deco" style="top:15%;left:5%;transform:rotate(-20deg);font-size:80px;"></i>
+      <i class="fa-solid fa-globe plane-deco" style="bottom:20%;right:8%;font-size:100px;"></i>
+    </div>
+    <div class="slide-content title-slide">
+      <div class="top-bar top-bar-dark" style="width:100%;">
+        <div class="logo-area"><div class="logo-icon">TP</div><div class="logo-text"><span>Travel</span>partner.pk</div></div>
+        <div class="slide-counter">14 / 14</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div class="title-badge anim-up"><i class="fa-solid fa-flag-checkered"></i> Conclusion</div>
+        <h2 class="title-main anim-up anim-up-d1" style="font-size:clamp(28px,4vw,52px);">Scalable, Controlled &<br><span class="highlight">Audit-Compliant</span> B2B Ops</h2>
+        <div class="divider divider-center anim-up anim-up-d2"></div>
+        <div class="big-quote anim-up anim-up-d3" style="text-align:center;border-left:none;padding-left:0;max-width:650px;margin:0 auto;">This SOP enables a fully governed ecosystem where every ticket, every transaction, and every recovery is tracked, controlled, and auditable — ensuring sustainable growth for QFC Group and all B2B partners.</div>
+        <div style="display:flex;gap:24px;margin-top:40px;flex-wrap:wrap;justify-content:center;">
+          <div class="card anim-up anim-up-d4" style="padding:16px 24px;text-align:center;">
+            <div style="font-size:22px;font-weight:900;color:var(--orange-light);">CPU</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">Centralized Control</div>
+          </div>
+          <div class="card anim-up anim-up-d4" style="padding:16px 24px;text-align:center;">
+            <div style="font-size:22px;font-weight:900;color:var(--teal-light);">CRM</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">No Entry, No Action</div>
+          </div>
+          <div class="card anim-up anim-up-d4" style="padding:16px 24px;text-align:center;">
+            <div style="font-size:22px;font-weight:900;color:var(--gold);">Day-1</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">Stock Reconciliation</div>
+          </div>
+          <div class="card anim-up anim-up-d5" style="padding:16px 24px;text-align:center;">
+            <div style="font-size:22px;font-weight:900;color:var(--red);">Zero</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">Tolerance for Leakage</div>
+          </div>
+        </div>
+
+        <!-- Designed by / Reviewed by -->
+        <div class="credits-footer anim-up anim-up-d5">
+          <div class="credit-item">
+            <span class="credit-label">Designed By</span>
+            <span class="credit-name">Muhammad Ather</span>
+          </div>
+          <div style="width:1px;height:36px;background:rgba(255,255,255,0.12);"></div>
+          <div class="credit-item">
+            <span class="credit-label">Reviewed By</span>
+            <span class="credit-name">Muhammad Rafaqat Ali</span>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;display:flex;align-items:center;gap:8px;opacity:0.4;font-size:12px;" class="anim-up anim-up-d5">
+          <div class="pulse-dot"></div>
+          <span>QFC Group — Travelpartner.pk — SOP 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<nav class="nav-controls" role="navigation" aria-label="Slide navigation">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide" disabled>
+    <i class="fa-solid fa-chevron-left"></i> <span>Previous</span>
+  </button>
+  <div class="nav-dots" id="navDots" role="tablist" aria-label="Slide indicators"></div>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">
+    <span>Next</span> <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</nav>
+
+<div class="key-hint">
+  <span class="key-box">&larr;</span>
+  <span class="key-box">&rarr;</span>
+  <span>Navigate</span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentSlide = 0;
+  let isTransitioning = false;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const navDotsContainer = document.getElementById('navDots');
+  const progressBar = document.getElementById('progressBar');
+
+  const ANIM_DURATION = 550;
+
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+    dot.addEventListener('click', function() { goToSlide(i); });
+    navDotsContainer.appendChild(dot);
+  }
+
+  function updateUI() {
+    var dots = navDotsContainer.querySelectorAll('.nav-dot');
+    for (var i = 0; i < dots.length; i++) {
+      if (i === currentSlide) dots[i].classList.add('active');
+      else dots[i].classList.remove('active');
+    }
+    prevBtn.disabled = (currentSlide === 0);
+    nextBtn.disabled = (currentSlide === totalSlides - 1);
+    progressBar.style.width = (((currentSlide + 1) / totalSlides) * 100) + '%';
+  }
+
+  function cleanSlideStyles(el) {
+    el.style.transition = 'none';
+    el.style.transform = '';
+    el.style.opacity = '';
+    el.style.pointerEvents = '';
+  }
+
+  function goToSlide(index) {
+    if (index === currentSlide) return;
+    if (isTransitioning) return;
+    if (index < 0 || index >= totalSlides) return;
+
+    isTransitioning = true;
+
+    var direction = (index > currentSlide) ? 1 : -1;
+    var oldSlide = slides[currentSlide];
+    var newSlide = slides[index];
+
+    cleanSlideStyles(oldSlide);
+    cleanSlideStyles(newSlide);
+
+    oldSlide.classList.remove('active');
+
+    if (direction > 0) newSlide.style.transform = 'translateX(80px)';
+    else newSlide.style.transform = 'translateX(-80px)';
+    newSlide.style.opacity = '0';
+    newSlide.style.pointerEvents = 'all';
+
+    void newSlide.offsetHeight;
+
+    var trans = 'opacity ' + ANIM_DURATION + 'ms cubic-bezier(0.4, 0, 0.2, 1), transform ' + ANIM_DURATION + 'ms cubic-bezier(0.4, 0, 0.2, 1)';
+    oldSlide.style.transition = trans;
+    newSlide.style.transition = trans;
+
+    if (direction > 0) oldSlide.style.transform = 'translateX(-80px)';
+    else oldSlide.style.transform = 'translateX(80px)';
+    oldSlide.style.opacity = '0';
+    oldSlide.style.pointerEvents = 'none';
+
+    newSlide.classList.add('active');
+    newSlide.style.transform = 'translateX(0)';
+    newSlide.style.opacity = '1';
+
+    currentSlide = index;
+    updateUI();
+
+    setTimeout(function() {
+      cleanSlideStyles(oldSlide);
+      newSlide.style.transition = 'none';
+      newSlide.style.transform = '';
+      newSlide.style.opacity = '';
+      newSlide.style.pointerEvents = '';
+      isTransitioning = false;
+    }, ANIM_DURATION + 50);
+  }
+
+  prevBtn.addEventListener('click', function() { goToSlide(currentSlide - 1); });
+  nextBtn.addEventListener('click', function() { goToSlide(currentSlide + 1); });
+
+  // Keyboard: only left/right arrows for slide navigation (up/down removed)
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToSlide(currentSlide - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(totalSlides - 1);
+    }
+    // ArrowUp / ArrowDown / Space — intentionally not handled
+  });
+
+  // Touch / swipe support
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  document.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      if (dx < 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+    }
+  }, { passive: true });
+
+  cleanSlideStyles(slides[0]);
+  slides[0].classList.add('active');
+  updateUI();
+</script>
+
+</body>
+</html>
